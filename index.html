@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Film / Dizi Arama Uygulaması</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>🎬 Film / Dizi Arama</h1>
+      <form id="search-form" class="search-bar" autocomplete="off">
+        <input id="search-input" type="text" placeholder="Film veya dizi ara..." aria-label="Arama">
+        <select id="type-select" aria-label="Tür">
+          <option value="multi">Hepsi</option>
+          <option value="movie">Filmler</option>
+          <option value="tv">Diziler</option>
+        </select>
+        <button type="submit" class="btn">Ara</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="results-info" id="results-info">Hazır</div>
+      <div class="view-toggle">
+        <button id="tab-results" class="tab active" data-tab="results">Sonuçlar</button>
+        <button id="tab-favorites" class="tab" data-tab="favorites">Favoriler</button>
+      </div>
+    </section>
+
+    <section id="results-section" class="grid"></section>
+    <section id="favorites-section" class="grid" hidden></section>
+
+    <nav class="pagination" id="pagination" hidden>
+      <button id="prev-page" class="btn" disabled>Önceki</button>
+      <span id="page-indicator">1 / 1</span>
+      <button id="next-page" class="btn" disabled>Sonraki</button>
+    </nav>
+  </main>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="poster-wrap">
+        <img class="poster" alt="Poster">
+        <button class="fav-btn" title="Favorilere ekle">★</button>
+        <div class="rating" title="Puan"></div>
+      </div>
+      <div class="meta">
+        <h3 class="title"></h3>
+        <div class="subtitle"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
+

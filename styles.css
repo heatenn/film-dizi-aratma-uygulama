@@ -1,0 +1,162 @@
+:root {
+  --bg: #0b0f17;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --primary: #e50914; /* Netflix kırmızısı */
+  --accent: #f59e0b;
+  --danger: #ef4444;
+  --ring: rgba(229, 9, 20, 0.35); /* Netflix kırmızı vurgusu */
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 20% -10%, #b11226 0%, #000000 80%);
+  background-attachment: fixed; 
+  background-repeat: no-repeat; 
+  background-size: cover; 
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* NAVBAR */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #000; /* tamamen siyah navbar */
+  backdrop-filter: saturate(120%) blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.app-header h1 {
+  margin: 0;
+  padding: 16px 0 8px;
+  font-size: 22px;
+}
+
+/* Search Bar */
+.search-bar {
+  display: grid;
+  grid-template-columns: 1fr 140px 100px;
+  gap: 10px;
+  padding: 10px 0 16px;
+}
+
+.search-bar input, .search-bar select {
+  height: 40px;
+  border-radius: 10px;
+  background: #111; /* koyu arka plan */
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text);
+  padding: 0 12px;
+  outline: none;
+}
+
+.search-bar input:focus, .search-bar select:focus {
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* Butonlar */
+.btn {
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #e50914, #b1060f); /* Netflix kırmızısı */
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 10px;
+}
+
+.results-info { color: var(--muted); }
+
+/* Görünüm Toggle */
+.view-toggle { display: flex; gap: 8px; }
+.tab {
+  background: #111;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.tab.active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--ring) inset; }
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1200px) { .grid { grid-template-columns: repeat(5, 1fr); } }
+@media (max-width: 992px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* Kartlar */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.poster-wrap { position: relative; aspect-ratio: 2/3; background: #0e1a25; }
+.poster { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Favori butonu */
+.fav-btn {
+  position: absolute; top: 8px; right: 8px;
+  background: rgba(0,0,0,0.45);
+  color: #ffd166;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  width: 36px; height: 32px; cursor: pointer;
+}
+.fav-btn.active { background: #ffd166; color: #271a00; }
+
+/* Rating */
+.rating {
+  position: absolute; bottom: 8px; left: 8px;
+  background: rgba(0,0,0,0.6);
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* Meta */
+.meta { padding: 10px; }
+.title { font-size: 14px; margin: 0 0 4px; }
+.subtitle { color: var(--muted); font-size: 12px; }
+
+/* Sayfalama */
+.pagination {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin: 20px 0 40px;
+}
+
+/* Boş durumlar */
+.empty { color: var(--muted); text-align: center; padding: 28px 0; grid-column: 1 / -1; }
